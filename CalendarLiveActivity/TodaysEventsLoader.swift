@@ -70,15 +70,16 @@ enum TodaysEventsLoader {
             look: WidgetLook.selected,
             events: events,
             hiddenCount: all.count - events.count,
-            timelineStartsNow: WidgetLook.timelineStartsNow
+            hidesPastEvents: WidgetLook.hidesPastEvents
         )
         while try state.events.count > maxStoredEvents
             || JSONEncoder().encode(state).count > maxStateSize {
-            // Looks that follow the time need the rest of the day more than
-            // events that are over. Those are not counted as "more".
-            if state.look.dependsOnCurrentTime,
-               let finished = state.events.firstIndex(where: { !$0.isAllDay && $0.end <= now }) {
-                state.events.remove(at: finished)
+            // Past events go first when they are hidden anyway, or listed last
+            // as in Next up. Hidden ones are not counted as "more".
+            if state.hidesPastEvents || state.look == .nextUp,
+               let past = state.events.firstIndex(where: { $0.isPast(at: now) }) {
+                state.events.remove(at: past)
+                if !state.hidesPastEvents { state.omittedCount += 1 }
             } else {
                 state.events.removeLast()
                 state.omittedCount += 1

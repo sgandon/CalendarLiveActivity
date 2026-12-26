@@ -3,22 +3,27 @@ import SwiftUI
 /// Lets the user choose the look of the Live Activity from previews.
 struct WidgetLookView: View {
     @Binding var selection: WidgetLook
-    @State private var timelineStartsNow = WidgetLook.timelineStartsNow
+    @State private var hidesPastEvents = WidgetLook.hidesPastEvents
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                ForEach(WidgetLook.allCases) { look in
-                    VStack(alignment: .leading, spacing: 12) {
-                        choice(look)
-                        if look == .timeline {
-                            Toggle("Start at the current hour", isOn: $timelineStartsNow)
-                                .font(.subheadline)
-                        }
-                    }
+                VStack(alignment: .leading, spacing: 8) {
+                    Toggle("Hide past events", isOn: $hidesPastEvents)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
+                    Text("Applies to all looks. iOS may not refresh the widget after every event, so it can be out of date for a while. Opening the app refreshes it.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 16)
                 }
 
-                Text("Previews use sample events. Next up and Day timeline follow the time of day, but iOS may not refresh them after every event. Opening the app refreshes them.")
+                ForEach(WidgetLook.allCases) { look in
+                    choice(look)
+                }
+
+                Text("Previews use sample events.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -29,8 +34,8 @@ struct WidgetLookView: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Widget look")
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: timelineStartsNow) { _, newValue in
-            WidgetLook.timelineStartsNow = newValue
+        .onChange(of: hidesPastEvents) { _, newValue in
+            WidgetLook.hidesPastEvents = newValue
             Task { await LiveActivityController.applyLook() }
         }
     }
@@ -57,7 +62,7 @@ struct WidgetLookView: View {
                         .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
                 }
 
-                EventsView(state: Self.sample(look, timelineStartsNow: timelineStartsNow), now: Self.sampleNow, isPreview: true)
+                EventsView(state: Self.sample(look, hidesPastEvents: hidesPastEvents), now: Self.sampleNow, isPreview: true)
                     .background(EventsView.background)
                     .clipShape(RoundedRectangle(cornerRadius: 24))
                     .overlay {
@@ -82,7 +87,7 @@ struct WidgetLookView: View {
         Calendar.current.startOfDay(for: Date()).addingTimeInterval(Double(hour * 60 + minute) * 60)
     }
 
-    private static func sample(_ look: WidgetLook, timelineStartsNow: Bool) -> EventActivityAttributes.ContentState {
+    private static func sample(_ look: WidgetLook, hidesPastEvents: Bool) -> EventActivityAttributes.ContentState {
         func event(_ title: String, _ start: Date, _ end: Date, _ color: Int, allDay: Bool = false) -> EventItem {
             EventItem(id: title, title: title, start: start, end: end, isAllDay: allDay, color: color)
         }
@@ -95,7 +100,7 @@ struct WidgetLookView: View {
             event(String(localized: "Meeting with Alex"), time(15), time(15, 30), 0xFF375F),
             event(String(localized: "Dentist"), time(16, 30), time(17), 0xFF453A),
             event(String(localized: "Gym"), time(18), time(19), 0xFFD60A),
-        ], timelineStartsNow: timelineStartsNow)
+        ], hidesPastEvents: hidesPastEvents)
     }
 }
 

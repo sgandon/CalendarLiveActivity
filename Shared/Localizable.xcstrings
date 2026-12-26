@@ -132,6 +132,17 @@
         }
       }
     },
+    "Applies to all looks. iOS may not refresh the widget after every event, so it can be out of date for a while. Opening the app refreshes it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’applique à toutes les apparences. iOS peut ne pas actualiser le widget après chaque événement : il peut donc être en retard pendant un moment. Ouvrir l’app l’actualise."
+          }
+        }
+      }
+    },
     "Calendar" : {
       "localizations" : {
         "fr" : {
@@ -338,6 +349,17 @@
         }
       }
     },
+    "Hide past events" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer les événements passés"
+          }
+        }
+      }
+    },
     "Hides an event from today’s calendar Live Activity." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -513,13 +535,13 @@
         }
       }
     },
-    "Previews use sample events. Next up and Day timeline follow the time of day, but iOS may not refresh them after every event. Opening the app refreshes them." : {
+    "Previews use sample events." : {
       "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les aperçus utilisent des événements d’exemple. « À suivre » et « Frise du jour » suivent l’heure, mais iOS peut ne pas les actualiser après chaque événement. Ouvrir l’app les actualise."
+            "value" : "Les aperçus utilisent des événements d’exemple."
           }
         }
       }
@@ -574,17 +596,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Affiche les événements du jour dans une activité en direct sur l’écran verrouillé."
-          }
-        }
-      }
-    },
-    "Start at the current hour" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencer à l’heure actuelle"
           }
         }
       }
@@ -652,13 +663,13 @@
         }
       }
     },
-    "The shape of your day, then upcoming events" : {
+    "The shape of your day, then its events" : {
       "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’aperçu de votre journée, puis les événements à venir"
+            "value" : "L’aperçu de votre journée, puis ses événements"
           }
         }
       }

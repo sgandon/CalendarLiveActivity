@@ -22,14 +22,14 @@ enum LiveActivityController {
         await activity.update(state.content)
     }
 
-    /// Applies the saved look to the visible activity, if any.
+    /// Applies the saved look and options to the visible activity, if any.
     static func applyLook() async {
         // Which events fit depends on the look, so load them again.
         if (try? await refreshVisibleActivity()) != nil { return }
         for activity in Activity<EventActivityAttributes>.activities {
             var state = activity.content.state
             state.look = WidgetLook.selected
-            state.timelineStartsNow = WidgetLook.timelineStartsNow
+            state.hidesPastEvents = WidgetLook.hidesPastEvents
             await activity.update(state.content)
         }
     }

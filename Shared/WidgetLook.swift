@@ -20,14 +20,14 @@ enum WidgetLook: String, Codable, CaseIterable, Identifiable {
         switch self {
         case .list: return String(localized: "Up to 5 events in large text")
         case .nextUp: return String(localized: "The next event with a countdown, then what follows")
-        case .timeline: return String(localized: "The shape of your day, then upcoming events")
+        case .timeline: return String(localized: "The shape of your day, then its events")
         case .agenda: return String(localized: "Up to 4 events with start and end times")
         case .tiles: return String(localized: "Up to 6 colored tiles")
         }
     }
 
-    /// These looks depend on the current time, so they need a new render when
-    /// an event starts or ends.
+    /// These looks show the current time, so they need a new render when an
+    /// event starts, even if past events stay visible.
     var dependsOnCurrentTime: Bool {
         self == .nextUp || self == .timeline
     }
@@ -43,12 +43,11 @@ enum WidgetLook: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    private static let timelineStartsNowKey = "timelineStartsNow"
+    private static let hidesPastEventsKey = "hidesPastEvents"
 
-    /// Whether Day timeline starts at the current hour instead of showing the
-    /// whole day. On by default.
-    static var timelineStartsNow: Bool {
-        get { DailySchedulePreferences.defaults.object(forKey: timelineStartsNowKey) as? Bool ?? true }
-        set { DailySchedulePreferences.defaults.set(newValue, forKey: timelineStartsNowKey) }
+    /// Whether every look leaves out the events that are over. Off by default.
+    static var hidesPastEvents: Bool {
+        get { DailySchedulePreferences.defaults.bool(forKey: hidesPastEventsKey) }
+        set { DailySchedulePreferences.defaults.set(newValue, forKey: hidesPastEventsKey) }
     }
 }

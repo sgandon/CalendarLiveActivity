@@ -31,6 +31,9 @@ struct EventsView: View {
                     .foregroundStyle(Self.dimmed)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(isCompact ? 0 : 16)
+            } else if events.isEmpty {
+                noMoreEvents
+                    .padding(isCompact ? 0 : 16)
             } else {
                 switch state.look {
                 case .list: list
@@ -42,18 +45,20 @@ struct EventsView: View {
             }
         }
         .foregroundStyle(.white)
+        // Keeps the corners clear of the Dynamic Island's curve.
+        .padding(isCompact ? [.horizontal, .bottom] : [], 6)
     }
 
     // MARK: - Looks
 
     private var list: some View {
-        let rows = Array(state.events.prefix(isCompact ? 4 : 5))
+        let rows = Array(events.prefix(isCompact ? 4 : 5))
         return Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: isCompact ? 6 : 8) {
             ForEach(rows) { event in
                 GridRow {
                     startTime(event, size: 15, weight: .medium, color: Self.dimmed)
                     bar(event, height: 18)
-                    titleCell(event, size: 16, weight: .medium, more: event == rows.last ? state.totalCount - rows.count : 0)
+                    titleCell(event, size: 16, weight: .medium, more: event == rows.last ? totalCount - rows.count : 0, rowPitch: isCompact ? 25 : 27)
                 }
                 .frame(height: 19)
             }
@@ -63,7 +68,7 @@ struct EventsView: View {
     }
 
     private var agenda: some View {
-        let rows = Array(state.events.prefix(isCompact ? 3 : 4))
+        let rows = Array(events.prefix(isCompact ? 3 : 4))
         return Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
             ForEach(rows) { event in
                 GridRow {
@@ -78,7 +83,7 @@ struct EventsView: View {
                     }
                     .gridColumnAlignment(.trailing)
                     bar(event, height: 28)
-                    titleCell(event, size: 16, weight: .semibold, more: event == rows.last ? state.totalCount - rows.count : 0)
+                    titleCell(event, size: 16, weight: .semibold, more: event == rows.last ? totalCount - rows.count : 0, rowPitch: 35)
                 }
                 .frame(height: 29)
             }
@@ -89,9 +94,13 @@ struct EventsView: View {
 
     private var nextUp: some View {
         let upcoming = self.upcoming
-        let allDay = state.events.filter(\.isAllDay)
-        let following = Array(upcoming.dropFirst().prefix(isCompact ? 1 : 2))
-        let more = max(0, upcoming.count - 1 - following.count) + state.omittedCount
+        let allDay = events.filter(\.isAllDay)
+        // Past events come last: this look is about what is next.
+        let past = events.filter { $0.isPast(at: now) }
+        let others = upcoming.dropFirst() + past
+        let following = Array(others.prefix(isCompact ? 1 : 2))
+        let more = others.count - following.count + state.omittedCount
+        let rest = allDay + past
         return VStack(alignment: .leading, spacing: 9) {
             if let next = upcoming.first {
                 HStack(spacing: 12) {
@@ -120,7 +129,7 @@ struct EventsView: View {
                                 .font(.system(size: 21, weight: .bold))
                                 .lineLimit(1)
                             Spacer(minLength: 0)
-                            hideButton(next)
+                            hideButton(next, height: 58)
                         }
                         .frame(height: 25)
                         HStack(spacing: 6) {
@@ -143,7 +152,7 @@ struct EventsView: View {
                 }
             } else {
                 noMoreEvents
-                smallRows(Array(allDay.prefix(3)), size: 14, spacing: 5, more: max(0, allDay.count - 3) + state.omittedCount)
+                smallRows(Array(rest.prefix(3)), size: 14, spacing: 5, more: max(0, rest.count - 3) + state.omittedCount)
             }
         }
         .padding(.horizontal, isCompact ? 0 : 16)
@@ -151,15 +160,11 @@ struct EventsView: View {
     }
 
     private var timeline: some View {
-        let candidates = upcoming + state.events.filter(\.isAllDay)
+        let candidates = events.filter { !$0.isAllDay } + events.filter(\.isAllDay)
         let rows = Array(candidates.prefix(isCompact ? 2 : 4))
         return VStack(alignment: .leading, spacing: 8) {
-            DayTimeline(events: state.events, now: now, startsNow: state.timelineStartsNow, isPreview: isPreview)
-            if rows.isEmpty {
-                noMoreEvents
-            } else {
-                smallRows(rows, size: 14, spacing: 3, more: candidates.count - rows.count + state.omittedCount)
-            }
+            DayTimeline(events: events, now: now, startsNow: state.hidesPastEvents, isPreview: isPreview)
+            smallRows(rows, size: 14, spacing: 3, more: candidates.count - rows.count + state.omittedCount)
         }
         .padding(.horizontal, isCompact ? 0 : 16)
         .padding(.vertical, isCompact ? 0 : 9)
@@ -167,8 +172,8 @@ struct EventsView: View {
 
     private var tiles: some View {
         let capacity = isCompact ? 4 : 6
-        let fits = state.totalCount <= capacity
-        let shown = Array(state.events.prefix(fits ? capacity : capacity - 1))
+        let fits = totalCount <= capacity
+        let shown = Array(events.prefix(fits ? capacity : capacity - 1))
         return VStack(spacing: 6) {
             ForEach(Array(stride(from: 0, to: shown.count, by: 2)), id: \.self) { index in
                 HStack(spacing: 6) {
@@ -176,7 +181,7 @@ struct EventsView: View {
                     if index + 1 < shown.count {
                         tile(shown[index + 1])
                     } else if !fits {
-                        Text("+\(state.totalCount - shown.count) more")
+                        Text("+\(totalCount - shown.count) more")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.85))
                             .frame(maxWidth: .infinity)
@@ -187,8 +192,6 @@ struct EventsView: View {
             }
         }
         .padding(isCompact ? 0 : 11)
-        // Keeps the corners clear of the Dynamic Island's curve.
-        .padding(isCompact ? [.horizontal, .bottom] : [], 6)
     }
 
     private func tile(_ event: EventItem) -> some View {
@@ -211,7 +214,7 @@ struct EventsView: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 0)
-            hideButton(event)
+            hideButton(event, height: 41, trailing: 4)
         }
         .padding(.leading, 10)
         .padding(.trailing, 4)
@@ -222,13 +225,17 @@ struct EventsView: View {
 
     // MARK: - Parts
 
+    private var events: [EventItem] { state.visibleEvents(at: now) }
+
+    private var totalCount: Int { events.count + state.omittedCount }
+
     /// Timed events that are not over yet.
     private var upcoming: [EventItem] {
-        state.events.filter { !$0.isAllDay && $0.end > now }
+        events.filter { !$0.isAllDay && !$0.isPast(at: now) }
     }
 
     private func overlaps(_ event: EventItem) -> Bool {
-        state.events.contains { $0.overlaps(event) }
+        events.contains { $0.overlaps(event) }
     }
 
     private var noMoreEvents: some View {
@@ -270,7 +277,7 @@ struct EventsView: View {
                 HStack(spacing: 8) {
                     dot(event, size: 7)
                     startTime(event, size: size, weight: .regular, color: Self.dimmed, marksOverlap: false)
-                    titleCell(event, size: size, weight: .medium, more: event == events.last ? more : 0)
+                    titleCell(event, size: size, weight: .medium, more: event == events.last ? more : 0, rowPitch: 18 + spacing)
                 }
                 .frame(height: 18)
             }
@@ -300,7 +307,7 @@ struct EventsView: View {
         .accessibilityHint(isOverlapping ? Text("Overlap") : Text(verbatim: ""))
     }
 
-    private func titleCell(_ event: EventItem, size: CGFloat, weight: Font.Weight, more: Int) -> some View {
+    private func titleCell(_ event: EventItem, size: CGFloat, weight: Font.Weight, more: Int, rowPitch: CGFloat) -> some View {
         HStack(spacing: 8) {
             Text(verbatim: event.title)
                 .font(.system(size: size, weight: weight))
@@ -315,7 +322,7 @@ struct EventsView: View {
                     .padding(.vertical, 2)
                     .background(.white.opacity(0.16), in: Capsule())
             }
-            hideButton(event)
+            hideButton(event, height: rowPitch)
         }
     }
 
@@ -331,19 +338,33 @@ struct EventsView: View {
             .frame(width: size, height: size)
     }
 
+    /// The tap area is much larger than the icon: it covers the full row height
+    /// (`height`) and reaches the edge of the widget. A tap that misses it opens
+    /// the app, which asks to unlock the phone.
     @ViewBuilder
-    private func hideButton(_ event: EventItem) -> some View {
+    private func hideButton(_ event: EventItem, height: CGFloat, trailing: CGFloat? = nil) -> some View {
+        let leading: CGFloat = 18
+        let trailing = trailing ?? (isCompact ? 0 : 16)
         let icon = Image(systemName: "eye.slash")
             .font(.system(size: 12))
             .foregroundStyle(.white.opacity(0.4))
-            .frame(width: 26, height: 24)
-            .contentShape(Rectangle())
+            .frame(width: 26)
         if isPreview {
             icon
         } else {
-            Button(intent: HideEventIntent(eventID: event.id)) { icon }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Hide \(event.title)")
+            Button(intent: HideEventIntent(eventID: event.id)) {
+                icon
+                    .padding(.leading, leading)
+                    .padding(.trailing, trailing)
+                    .frame(height: height)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Hide \(event.title)")
+            // Takes no more room in the layout than the icon.
+            .padding(.leading, -leading)
+            .padding(.trailing, -trailing)
+            .frame(height: 18)
         }
     }
 }
@@ -405,6 +426,8 @@ private struct DayTimeline: View {
                         .offset(x: min(x, width - 6), y: 8 + CGFloat(block.lane) * (height + 1))
                 }
 
+                nowLine(from: start, to: end, position: position(now))
+
                 ForEach(hourMarks(in: hours), id: \.self) { hour in
                     Text(verbatim: "\(hour)")
                         .font(.system(size: 10).monospacedDigit())
@@ -429,15 +452,59 @@ private struct DayTimeline: View {
             Color.white.opacity(0.16)
                 .frame(width: width)
         } else {
-            ProgressView(timerInterval: start...end, countsDown: false) {
-                EmptyView()
-            } currentValueLabel: {
-                EmptyView()
+            progress(from: start, to: end)
+                .tint(.white.opacity(0.16))
+        }
+    }
+
+    private func progress(from start: Date, to end: Date) -> some View {
+        ProgressView(timerInterval: start...end, countsDown: false) {
+            EmptyView()
+        } currentValueLabel: {
+            EmptyView()
+        }
+        .progressViewStyle(.linear)
+        .scaleEffect(x: 1, y: 12, anchor: .center)
+        .frame(height: Self.trackHeight)
+    }
+
+    /// Dotted line at the current time. The Live Activity is rarely drawn
+    /// again, so the line is the edge of a timer-driven progress view: what is
+    /// left of it once a slightly shifted copy is cut out.
+    @ViewBuilder
+    private func nowLine(from start: Date, to end: Date, position: CGFloat) -> some View {
+        let lineWidth: CGFloat = 2
+        let dots = VStack(spacing: 2) {
+            ForEach(0..<6, id: \.self) { _ in
+                Rectangle().frame(height: 3)
             }
-            .progressViewStyle(.linear)
-            .tint(.white.opacity(0.16))
-            .scaleEffect(x: 1, y: 12, anchor: .center)
-            .frame(height: Self.trackHeight)
+        }
+        .frame(height: Self.trackHeight)
+        if now < end {
+            if isPreview {
+                dots
+                    .foregroundStyle(.white)
+                    .frame(width: lineWidth)
+                    .offset(x: position - lineWidth)
+            } else {
+                ZStack {
+                    Color.black
+                    progress(from: start, to: end)
+                        .tint(.white)
+                    progress(from: start, to: end)
+                        .tint(.black)
+                        .offset(x: -lineWidth)
+                }
+                .compositingGroup()
+                // Darkens the gray that the system draws right of the progress.
+                .brightness(-0.3)
+                .contrast(5)
+                .luminanceToAlpha()
+                .colorInvert()
+                .frame(height: Self.trackHeight)
+                .clipped()
+                .mask(dots)
+            }
         }
     }
 
@@ -477,7 +544,7 @@ private struct DayTimeline: View {
             laneEnds = []
         }
 
-        for event in events where !event.isAllDay && !(startsNow && event.end <= now) {
+        for event in events where !event.isAllDay {
             if let groupEnd = laneEnds.max(), event.start >= groupEnd {
                 closeGroup()
             }
