@@ -13,6 +13,13 @@ PAYLOAD=build/ipa
 IPA=build/CalendarLiveActivity.ipa
 
 # Check the setup before spending time on a build.
+# Apple requires the iOS 27 SDK from April 2027. Use Xcode 27 or later here
+# without changing the Mac's default Xcode; set DEVELOPER_DIR to override.
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+XCODE_VERSION=$(xcodebuild -version | awk 'NR == 1 { print $2 }')
+[[ "${XCODE_VERSION%%.*}" -ge 27 ]] || fail "Xcode 27 or later is required, found ${XCODE_VERSION:-none} in $DEVELOPER_DIR"
+echo "==> Using Xcode $XCODE_VERSION"
+
 IDENTITY=$(security find-identity -v -p codesigning |
   awk -v team="($TEAM_ID)" '/"Apple Distribution: / && index($0, team) { print $2; exit }')
 [[ -n "$IDENTITY" ]] || fail "no Apple Distribution certificate for team $TEAM_ID on this Mac"

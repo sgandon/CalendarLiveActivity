@@ -50,6 +50,8 @@ Then, for each release:
 ./scripts/testflight.sh
 ```
 
+The script needs Xcode 27 or later in `/Applications/Xcode.app`. If yours is elsewhere, set `DEVELOPER_DIR` to its `Contents/Developer` folder.
+
 Build numbers are set automatically from the date and time. To change the version, edit `MARKETING_VERSION` for both targets in `project.yml` and run `xcodegen generate`.
 
 ## Daily automation (Shortcuts)
