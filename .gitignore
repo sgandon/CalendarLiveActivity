@@ -22,3 +22,9 @@ playground.xcworkspace
 
 # XcodeGen (regenerate with `xcodegen generate`)
 # Keep project.yml as source of truth; commit .xcodeproj for convenience.
+
+# Signing keys and certificates: never commit
+*.p8
+*.p12
+*.cer
+*.mobileprovision

@@ -34,6 +34,24 @@ Regenerate after editing `project.yml`:
 xcodegen generate
 ```
 
+## Release to TestFlight
+
+One-time setup:
+
+1. Sign in to your Apple Developer account in **Xcode → Settings → Accounts**.
+2. Open the project and check **Signing & Capabilities** for both targets: Xcode registers the bundle IDs and App Group with Apple.
+3. Create the app in [App Store Connect](https://appstoreconnect.apple.com/apps) with the bundle ID `com.sgandon.CalendarLiveActivity`.
+4. In **Xcode → Settings → Accounts → Manage Certificates…**, click **+ → Apple Distribution**.
+5. In App Store Connect, under **Users and Access → Integrations → App Store Connect API**, create a team key with the **App Manager** role. Move the downloaded `AuthKey_….p8` to `~/.appstoreconnect/private_keys/` and save the Issuer ID in `~/.appstoreconnect/issuer_id`. Never commit either one.
+
+Then, for each release:
+
+```bash
+./scripts/testflight.sh
+```
+
+Build numbers are set automatically from the date and time. To change the version, edit `MARKETING_VERSION` for both targets in `project.yml` and run `xcodegen generate`.
+
 ## Daily automation (Shortcuts)
 
 In the app, set your preferred **daily start time** and **duration**, then:

@@ -1,7 +1,7 @@
 import Foundation
 
 struct DailySchedulePreferences {
-    static let appGroupID = "group.com.macdeseb.CalendarLiveActivity"
+    static let appGroupID = "group.com.sgandon.CalendarLiveActivity"
 
     static let defaultStartHour = 7
     static let defaultStartMinute = 0

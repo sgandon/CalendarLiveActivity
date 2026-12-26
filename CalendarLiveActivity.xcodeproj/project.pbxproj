@@ -7,27 +7,29 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B1C2D3E4F5A6071829304B01 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A6071829304B10 /* Localizable.xcstrings */; };
-		B1C2D3E4F5A6071829304B02 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A6071829304B10 /* Localizable.xcstrings */; };
-		B1C2D3E4F5A6071829304B03 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A6071829304B11 /* InfoPlist.xcstrings */; };
-		B1C2D3E4F5A6071829304B04 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A6071829304B12 /* AppShortcuts.xcstrings */; };
 		139C5F0DCF86CBD6553E6EFF /* TodaysEventsLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE77158C890EE233D2607020 /* TodaysEventsLoader.swift */; };
 		2E054E7B0FBDD077755B6F3C /* EventActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FC702D191BF2481CE66D811 /* EventActivityAttributes.swift */; };
 		2FBFAAFD272644008EEAB50D /* EventLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F95586A37E5DA2B56B4DD4F /* EventLiveActivity.swift */; };
+		2FFB3431AF3089274C08DEF3 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3FB41EDBFED13E1B0451BDF0 /* AppShortcuts.xcstrings */; };
 		3061D1CF2AA427B46AD47E76 /* EventActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FC702D191BF2481CE66D811 /* EventActivityAttributes.swift */; };
 		42614EDFEAE5A7B469F8DED0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E74294E69254E2D2B0D1331C /* Assets.xcassets */; };
+		43916E466A98417DF6880202 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2B4A4F9FE778BC2E3A8CEA92 /* PrivacyInfo.xcprivacy */; };
 		57FE0D11B26F31487E0B9F44 /* DailySchedulePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = F814C711B1EB31A251067DD2 /* DailySchedulePreferences.swift */; };
+		5C7D1B906E7E201ADC2A8EF6 /* HideEventIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84320FC78F0006CCF75412A /* HideEventIntent.swift */; };
 		68AACFDCD2B1CBA0A89FBAA7 /* DailySchedulePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = F814C711B1EB31A251067DD2 /* DailySchedulePreferences.swift */; };
 		69751A39D730DA5C0330E86A /* CalendarLiveActivityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4087213CA757BF4301B3D422 /* CalendarLiveActivityApp.swift */; };
 		71AA91FA8C0FED6913D40076 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 998FAD12D14BCA5ED9F582CE /* ContentView.swift */; };
 		742B197A78B7FF7ACDCB9D31 /* CalendarLiveActivityWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F393865C724790C891A27B /* CalendarLiveActivityWidgetBundle.swift */; };
-		A1B2C3D4E5F6071829304A5B /* HideEventIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5D /* HideEventIntent.swift */; };
-		A1B2C3D4E5F6071829304A5C /* HideEventIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5D /* HideEventIntent.swift */; };
+		9718A447F36E6291A9AA417D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 50F3C9972A23A17A856FE6DC /* Localizable.xcstrings */; };
+		AC5E63DDBCC17E06C8BC2E5A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 50F3C9972A23A17A856FE6DC /* Localizable.xcstrings */; };
 		C912E6490A810C8CA1B92D37 /* CalendarLiveActivityWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F2CD8B1DA87205445B2892C7 /* CalendarLiveActivityWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CCD0ADD7D0ECDF39E75CDB57 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2B4A4F9FE778BC2E3A8CEA92 /* PrivacyInfo.xcprivacy */; };
 		CF38C9EC0286D5342811010D /* LiveActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5045517061244EED21487126 /* LiveActivityController.swift */; };
 		D4C6DD8E10E09228BBD1B06E /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69C45F67E48E7778DA0D12E0 /* AppShortcuts.swift */; };
 		D607DEC70B165BE35E68A246 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00CE7FBD04B65B5B6A5744EC /* Assets.xcassets */; };
 		D6B301F38C16592DDC219229 /* StartTodaysCalendarIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11BCB043311B675AE07D88E3 /* StartTodaysCalendarIntent.swift */; };
+		DEB324EA09AD6689A34D7BE2 /* HideEventIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84320FC78F0006CCF75412A /* HideEventIntent.swift */; };
+		FECA7A4B239A646FD456B76B /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5E473B9079D410C3231B4D04 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,24 +60,25 @@
 		00CE7FBD04B65B5B6A5744EC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		11BCB043311B675AE07D88E3 /* StartTodaysCalendarIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartTodaysCalendarIntent.swift; sourceTree = "<group>"; };
 		2A171F92879091031792A72C /* CalendarLiveActivityWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalendarLiveActivityWidget.entitlements; sourceTree = "<group>"; };
+		2B4A4F9FE778BC2E3A8CEA92 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3FB41EDBFED13E1B0451BDF0 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		4087213CA757BF4301B3D422 /* CalendarLiveActivityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarLiveActivityApp.swift; sourceTree = "<group>"; };
 		4FC702D191BF2481CE66D811 /* EventActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventActivityAttributes.swift; sourceTree = "<group>"; };
 		5045517061244EED21487126 /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
+		50F3C9972A23A17A856FE6DC /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		5E473B9079D410C3231B4D04 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		69C45F67E48E7778DA0D12E0 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
-		74B4384645A1D0A70487C28F /* CalendarLiveActivity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CalendarLiveActivity.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		74B4384645A1D0A70487C28F /* CalendarLiveActivity.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CalendarLiveActivity.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		998FAD12D14BCA5ED9F582CE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		9F95586A37E5DA2B56B4DD4F /* EventLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLiveActivity.swift; sourceTree = "<group>"; };
-		B1C2D3E4F5A6071829304B10 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		B1C2D3E4F5A6071829304B11 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
-		B1C2D3E4F5A6071829304B12 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
-		A1B2C3D4E5F6071829304A5D /* HideEventIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideEventIntent.swift; sourceTree = "<group>"; };
 		CE35A440C01DD5E60202D0EF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D1F393865C724790C891A27B /* CalendarLiveActivityWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarLiveActivityWidgetBundle.swift; sourceTree = "<group>"; };
+		D84320FC78F0006CCF75412A /* HideEventIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideEventIntent.swift; sourceTree = "<group>"; };
 		E36E1CC9484945E4A4F28B34 /* CalendarLiveActivity.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalendarLiveActivity.entitlements; sourceTree = "<group>"; };
 		E74294E69254E2D2B0D1331C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ED568C4252F3CDF093D74F1F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		EE77158C890EE233D2607020 /* TodaysEventsLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodaysEventsLoader.swift; sourceTree = "<group>"; };
-		F2CD8B1DA87205445B2892C7 /* CalendarLiveActivityWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CalendarLiveActivityWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2CD8B1DA87205445B2892C7 /* CalendarLiveActivityWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CalendarLiveActivityWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F814C711B1EB31A251067DD2 /* DailySchedulePreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailySchedulePreferences.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -85,8 +88,9 @@
 			children = (
 				F814C711B1EB31A251067DD2 /* DailySchedulePreferences.swift */,
 				4FC702D191BF2481CE66D811 /* EventActivityAttributes.swift */,
-				A1B2C3D4E5F6071829304A5D /* HideEventIntent.swift */,
-				B1C2D3E4F5A6071829304B10 /* Localizable.xcstrings */,
+				D84320FC78F0006CCF75412A /* HideEventIntent.swift */,
+				50F3C9972A23A17A856FE6DC /* Localizable.xcstrings */,
+				2B4A4F9FE778BC2E3A8CEA92 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -126,13 +130,13 @@
 			isa = PBXGroup;
 			children = (
 				69C45F67E48E7778DA0D12E0 /* AppShortcuts.swift */,
-				B1C2D3E4F5A6071829304B12 /* AppShortcuts.xcstrings */,
-				B1C2D3E4F5A6071829304B11 /* InfoPlist.xcstrings */,
+				3FB41EDBFED13E1B0451BDF0 /* AppShortcuts.xcstrings */,
 				E74294E69254E2D2B0D1331C /* Assets.xcassets */,
 				E36E1CC9484945E4A4F28B34 /* CalendarLiveActivity.entitlements */,
 				4087213CA757BF4301B3D422 /* CalendarLiveActivityApp.swift */,
 				998FAD12D14BCA5ED9F582CE /* ContentView.swift */,
 				ED568C4252F3CDF093D74F1F /* Info.plist */,
+				5E473B9079D410C3231B4D04 /* InfoPlist.xcstrings */,
 				5045517061244EED21487126 /* LiveActivityController.swift */,
 				11BCB043311B675AE07D88E3 /* StartTodaysCalendarIntent.swift */,
 				EE77158C890EE233D2607020 /* TodaysEventsLoader.swift */,
@@ -188,12 +192,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2710;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					0FEF4FB655E46A593D870A5B = {
+						DevelopmentTeam = VX4A32R576;
 						ProvisioningStyle = Automatic;
 					};
 					9D559930C3FAEA278B8033E6 = {
+						DevelopmentTeam = VX4A32R576;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -225,7 +231,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				D607DEC70B165BE35E68A246 /* Assets.xcassets in Resources */,
-				B1C2D3E4F5A6071829304B02 /* Localizable.xcstrings in Resources */,
+				AC5E63DDBCC17E06C8BC2E5A /* Localizable.xcstrings in Resources */,
+				CCD0ADD7D0ECDF39E75CDB57 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -233,10 +240,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2FFB3431AF3089274C08DEF3 /* AppShortcuts.xcstrings in Resources */,
 				42614EDFEAE5A7B469F8DED0 /* Assets.xcassets in Resources */,
-				B1C2D3E4F5A6071829304B01 /* Localizable.xcstrings in Resources */,
-				B1C2D3E4F5A6071829304B03 /* InfoPlist.xcstrings in Resources */,
-				B1C2D3E4F5A6071829304B04 /* AppShortcuts.xcstrings in Resources */,
+				FECA7A4B239A646FD456B76B /* InfoPlist.xcstrings in Resources */,
+				9718A447F36E6291A9AA417D /* Localizable.xcstrings in Resources */,
+				43916E466A98417DF6880202 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,7 +259,7 @@
 				68AACFDCD2B1CBA0A89FBAA7 /* DailySchedulePreferences.swift in Sources */,
 				2E054E7B0FBDD077755B6F3C /* EventActivityAttributes.swift in Sources */,
 				2FBFAAFD272644008EEAB50D /* EventLiveActivity.swift in Sources */,
-				A1B2C3D4E5F6071829304A5B /* HideEventIntent.swift in Sources */,
+				DEB324EA09AD6689A34D7BE2 /* HideEventIntent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -264,7 +272,7 @@
 				71AA91FA8C0FED6913D40076 /* ContentView.swift in Sources */,
 				57FE0D11B26F31487E0B9F44 /* DailySchedulePreferences.swift in Sources */,
 				3061D1CF2AA427B46AD47E76 /* EventActivityAttributes.swift in Sources */,
-				A1B2C3D4E5F6071829304A5C /* HideEventIntent.swift in Sources */,
+				5C7D1B906E7E201ADC2A8EF6 /* HideEventIntent.swift in Sources */,
 				CF38C9EC0286D5342811010D /* LiveActivityController.swift in Sources */,
 				D6B301F38C16592DDC219229 /* StartTodaysCalendarIntent.swift in Sources */,
 				139C5F0DCF86CBD6553E6EFF /* TodaysEventsLoader.swift in Sources */,
@@ -297,7 +305,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.macdeseb.CalendarLiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sgandon.CalendarLiveActivity;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -316,7 +324,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.macdeseb.CalendarLiveActivity.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sgandon.CalendarLiveActivity.widget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -362,7 +370,6 @@
 				DEVELOPMENT_TEAM = VX4A32R576;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -383,7 +390,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -406,7 +412,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.macdeseb.CalendarLiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sgandon.CalendarLiveActivity;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -451,7 +457,6 @@
 				DEVELOPMENT_TEAM = VX4A32R576;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -465,7 +470,6 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -486,7 +490,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.macdeseb.CalendarLiveActivity.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sgandon.CalendarLiveActivity.widget;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
