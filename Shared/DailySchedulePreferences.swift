@@ -11,7 +11,7 @@ struct DailySchedulePreferences {
         static let startMinute = "dailyStartMinute"
     }
 
-    private static var defaults: UserDefaults {
+    static var defaults: UserDefaults {
         UserDefaults(suiteName: appGroupID) ?? .standard
     }
 

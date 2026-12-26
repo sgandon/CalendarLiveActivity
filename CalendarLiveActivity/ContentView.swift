@@ -8,6 +8,7 @@ struct ContentView: View {
     @State private var isStarting = false
     @State private var todaysEvents: [EventActivityAttributes.EventItem] = []
     @State private var hiddenIDs: Set<String> = []
+    @State private var look = WidgetLook.selected
     @Environment(\.scenePhase) private var scenePhase
 
     private static let todaysEventsID = "todaysEvents"
@@ -39,6 +40,14 @@ struct ContentView: View {
                                 .id(Self.todaysEventsID)
                         } footer: {
                             Text("Dimmed events are hidden from the Live Activity. Hidden events reset every day.")
+                        }
+                    }
+
+                    Section {
+                        NavigationLink {
+                            WidgetLookView(selection: $look)
+                        } label: {
+                            LabeledContent("Widget look", value: look.name)
                         }
                     }
 
@@ -128,10 +137,15 @@ struct ContentView: View {
                     calendarStatus = TodaysEventsLoader.accessStatus
                     reloadEvents()
                 }
+                .onChange(of: look) { _, newLook in
+                    WidgetLook.selected = newLook
+                    Task { await LiveActivityController.applyLook() }
+                }
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .active {
                         calendarStatus = TodaysEventsLoader.accessStatus
                         reloadEvents()
+                        Task { try? await LiveActivityController.refreshVisibleActivity() }
                     }
                 }
                 .onOpenURL { url in

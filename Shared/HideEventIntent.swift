@@ -26,7 +26,7 @@ struct HideEventIntent: LiveActivityIntent {
         let countBefore = state.events.count
         state.events.removeAll { $0.id == eventID }
         state.hiddenCount += countBefore - state.events.count
-        await activity.update(ActivityContent(state: state, staleDate: nil))
+        await activity.update(state.content)
         return .result()
     }
 }
@@ -88,7 +88,7 @@ enum LiveActivityPresenter {
 
         return try Activity.request(
             attributes: EventActivityAttributes(title: activityTitle),
-            content: ActivityContent(state: state, staleDate: nil),
+            content: state.content,
             pushType: nil
         )
     }

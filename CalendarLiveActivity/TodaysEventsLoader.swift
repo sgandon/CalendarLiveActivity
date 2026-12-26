@@ -1,5 +1,7 @@
+import CryptoKit
 import EventKit
 import Foundation
+import UIKit
 
 enum CalendarAccessStatus: Equatable {
     case notDetermined
@@ -27,6 +29,9 @@ enum TodaysEventsLoader {
     /// Live Activity content is limited to 4 KB, so the snapshot carries a
     /// bounded number of events. Hiding one lets the next move up.
     private static let maxStoredEvents = 20
+    /// Leaves room for the activity's own fields within the 4 KB.
+    private static let maxStateSize = 3_500
+    private static let maxTitleLength = 60
     private static let store = EKEventStore()
 
     static var accessStatus: CalendarAccessStatus {
@@ -61,11 +66,25 @@ enum TodaysEventsLoader {
         let hidden = HiddenEventsStore.hiddenIDs
         let all = try todaysEvents(now: now)
         let events = all.filter { !hidden.contains($0.id) }
-        return EventActivityAttributes.ContentState(
-            dayLabel: Self.dayLabelFormatter.string(from: now),
-            events: Array(events.prefix(maxStoredEvents)),
-            hiddenCount: all.count - events.count
+        var state = EventActivityAttributes.ContentState(
+            look: WidgetLook.selected,
+            events: events,
+            hiddenCount: all.count - events.count,
+            timelineStartsNow: WidgetLook.timelineStartsNow
         )
+        while try state.events.count > maxStoredEvents
+            || JSONEncoder().encode(state).count > maxStateSize {
+            // Looks that follow the time need the rest of the day more than
+            // events that are over. Those are not counted as "more".
+            if state.look.dependsOnCurrentTime,
+               let finished = state.events.firstIndex(where: { !$0.isAllDay && $0.end <= now }) {
+                state.events.remove(at: finished)
+            } else {
+                state.events.removeLast()
+                state.omittedCount += 1
+            }
+        }
+        return state
     }
 
     static func todaysEvents(now: Date = Date()) throws -> [EventActivityAttributes.EventItem] {
@@ -92,20 +111,25 @@ enum TodaysEventsLoader {
     }
 
     private static func makeItem(_ event: EKEvent) -> EventActivityAttributes.EventItem {
-        let time: String
-        if event.isAllDay {
-            time = String(localized: "All day")
-        } else {
-            time = timeFormatter.string(from: event.startDate)
-        }
-
         let title = event.title?.trimmingCharacters(in: .whitespacesAndNewlines)
         let displayTitle = (title?.isEmpty == false) ? title! : String(localized: "Untitled")
         return EventActivityAttributes.EventItem(
             id: fingerprint(for: event),
-            time: time,
-            title: displayTitle
+            title: String(displayTitle.prefix(maxTitleLength)),
+            start: event.startDate,
+            end: event.endDate,
+            isAllDay: event.isAllDay,
+            color: rgb(event.calendar?.cgColor)
         )
+    }
+
+    private static func rgb(_ color: CGColor?) -> Int {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0
+        UIColor(cgColor: color ?? UIColor.systemBlue.cgColor)
+            .getRed(&red, green: &green, blue: &blue, alpha: nil)
+        return [red, green, blue].reduce(0) { result, channel in
+            result << 8 | Int((min(max(channel, 0), 1) * 255).rounded())
+        }
     }
 
     /// Drop an event only when another event has the same start time and the
@@ -121,21 +145,12 @@ enum TodaysEventsLoader {
         let description = (event.title ?? "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let start = event.startDate?.timeIntervalSince1970 ?? 0
-        return "\(start)|\(description)"
+        // Hashed to keep the Live Activity content small.
+        return SHA256.hash(data: Data("\(start)|\(description)".utf8))
+            .prefix(8)
+            .map { String(format: "%02x", $0) }
+            .joined()
     }
-
-    private static let dayLabelFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.setLocalizedDateFormatFromTemplate("EEEdMMM")
-        return formatter
-    }()
-
-    private static let timeFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.timeStyle = .short
-        formatter.dateStyle = .none
-        return formatter
-    }()
 
     enum LoaderError: LocalizedError {
         case noAccess

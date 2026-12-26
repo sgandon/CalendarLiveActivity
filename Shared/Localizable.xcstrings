@@ -42,9 +42,7 @@
         }
       }
     },
-    "+%@ more" : {
-
-    },
+    "+%@ more" : {},
     "+%lld more" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -90,6 +88,17 @@
         }
       }
     },
+    "Agenda" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agenda"
+          }
+        }
+      }
+    },
     "All day" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -108,6 +117,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tous les événements sont masqués"
+          }
+        }
+      }
+    },
+    "All-day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journée"
           }
         }
       }
@@ -144,6 +164,39 @@
         }
       }
     },
+    "Camille’s birthday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anniversaire de Camille"
+          }
+        }
+      }
+    },
+    "Clean list" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste épurée"
+          }
+        }
+      }
+    },
+    "Client call" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appel client"
+          }
+        }
+      }
+    },
     "Could not determine today’s date range." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -166,6 +219,17 @@
         }
       }
     },
+    "Day timeline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frise du jour"
+          }
+        }
+      }
+    },
     "Denied" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -173,6 +237,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refusé"
+          }
+        }
+      }
+    },
+    "Dentist" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dentiste"
+          }
+        }
+      }
+    },
+    "Design review" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revue de design"
           }
         }
       }
@@ -215,6 +301,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autorisé"
+          }
+        }
+      }
+    },
+    "Gym" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sport"
           }
         }
       }
@@ -274,6 +371,50 @@
         }
       }
     },
+    "Lunch with Camille" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjeuner avec Camille"
+          }
+        }
+      }
+    },
+    "Meeting with Alex" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réunion avec Alex"
+          }
+        }
+      }
+    },
+    "NEXT IN" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DANS"
+          }
+        }
+      }
+    },
+    "Next up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À suivre"
+          }
+        }
+      }
+    },
     "No events" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -281,6 +422,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun événement"
+          }
+        }
+      }
+    },
+    "No more events today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus d’événements aujourd’hui"
           }
         }
       }
@@ -302,6 +454,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rien de prévu aujourd’hui"
+          }
+        }
+      }
+    },
+    "NOW" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EN COURS"
           }
         }
       }
@@ -335,6 +498,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez l’app pour réafficher les événements"
+          }
+        }
+      }
+    },
+    "Overlap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflit"
+          }
+        }
+      }
+    },
+    "Previews use sample events. Next up and Day timeline follow the time of day, but iOS may not refresh them after every event. Opening the app refreshes them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les aperçus utilisent des événements d’exemple. « À suivre » et « Frise du jour » suivent l’heure, mais iOS peut ne pas les actualiser après chaque événement. Ouvrir l’app les actualise."
           }
         }
       }
@@ -393,6 +578,17 @@
         }
       }
     },
+    "Start at the current hour" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer à l’heure actuelle"
+          }
+        }
+      }
+    },
     "Start now" : {
       "localizations" : {
         "fr" : {
@@ -424,12 +620,56 @@
         }
       }
     },
+    "Team standup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point d’équipe"
+          }
+        }
+      }
+    },
     "Test" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Test"
+          }
+        }
+      }
+    },
+    "The next event with a countdown, then what follows" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le prochain événement avec un compte à rebours, puis la suite"
+          }
+        }
+      }
+    },
+    "The shape of your day, then upcoming events" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’aperçu de votre journée, puis les événements à venir"
+          }
+        }
+      }
+    },
+    "Tiles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuiles"
           }
         }
       }
@@ -495,6 +735,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sans titre"
+          }
+        }
+      }
+    },
+    "Up to 4 events with start and end times" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu’à 4 événements avec heures de début et de fin"
+          }
+        }
+      }
+    },
+    "Up to 5 events in large text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu’à 5 événements en grands caractères"
+          }
+        }
+      }
+    },
+    "Up to 6 colored tiles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu’à 6 tuiles colorées"
+          }
+        }
+      }
+    },
+    "Widget look" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparence du widget"
           }
         }
       }

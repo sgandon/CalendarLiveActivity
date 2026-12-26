@@ -2,6 +2,8 @@
 
 Native Swift iOS app that shows **today’s calendar events** as an ActivityKit **Live Activity** on the Lock Screen (and Dynamic Island). A one-time **Shortcuts Time of Day** automation starts it daily—no server required.
 
+The Live Activity comes in five looks (Clean list, Next up, Day timeline, Agenda, Tiles), chosen in the app under **Widget look**. Next up and Day timeline follow the time of day; without a server, iOS refreshes them once at the next event start or end, then whenever the app is opened.
+
 ## Requirements
 
 - macOS with **Xcode 15+**
