@@ -13,6 +13,14 @@ struct ContentView: View {
 
     private static let todaysEventsID = "todaysEvents"
 
+    /// Marketing version and build number, as TestFlight shows them: "1.0 (202612261941)".
+    private static let appVersion: String = {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "–"
+        let build = info?["CFBundleVersion"] as? String ?? "–"
+        return "\(version) (\(build))"
+    }()
+
     private var formattedStartTime: String {
         startTime.formatted(date: .omitted, time: .shortened)
     }
@@ -129,6 +137,11 @@ struct ContentView: View {
                             .foregroundStyle(.secondary)
                     } header: {
                         Text("Set up Shortcuts")
+                    }
+
+                    Section {
+                        LabeledContent("Version", value: Self.appVersion)
+                            .textSelection(.enabled)
                     }
                 }
                 .navigationTitle("Calendar Live Activity")

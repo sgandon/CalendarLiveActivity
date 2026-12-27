@@ -783,6 +783,16 @@
         }
       }
     },
+    "Version" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
     "Widget look" : {
       "extractionState" : "manual",
       "localizations" : {
