@@ -56,7 +56,9 @@ struct EventsView: View {
         return Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: isCompact ? 6 : 8) {
             ForEach(rows) { event in
                 GridRow {
-                    startTime(event, size: 15, weight: .medium, color: Self.dimmed)
+                    eventLink(event, vertical: isCompact ? 3 : 4, leading: edge, trailing: 24) {
+                        startTime(event, size: 15, weight: .medium, color: Self.dimmed)
+                    }
                     bar(event, height: 18)
                     titleCell(event, size: 16, weight: .medium, more: event == rows.last ? totalCount - rows.count : 0, rowPitch: isCompact ? 25 : 27)
                 }
@@ -72,13 +74,15 @@ struct EventsView: View {
         return Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
             ForEach(rows) { event in
                 GridRow {
-                    VStack(alignment: .trailing, spacing: 0) {
-                        startTime(event, size: 13, weight: .semibold, color: .white)
-                        if !event.isAllDay {
-                            Text(verbatim: event.endTime)
-                                .font(.system(size: 11).monospacedDigit())
-                                .foregroundStyle(Self.dimmed)
-                                .fixedSize()
+                    eventLink(event, vertical: 3, leading: edge, trailing: 24) {
+                        VStack(alignment: .trailing, spacing: 0) {
+                            startTime(event, size: 13, weight: .semibold, color: .white)
+                            if !event.isAllDay {
+                                Text(verbatim: event.endTime)
+                                    .font(.system(size: 11).monospacedDigit())
+                                    .foregroundStyle(Self.dimmed)
+                                    .fixedSize()
+                            }
                         }
                     }
                     .gridColumnAlignment(.trailing)
@@ -125,10 +129,14 @@ struct EventsView: View {
                             }
                         }
                         HStack {
-                            Text(verbatim: next.title)
-                                .font(.system(size: 21, weight: .bold))
-                                .lineLimit(1)
-                            Spacer(minLength: 0)
+                            // Covers the bar and the lines above and below.
+                            eventLink(next, vertical: 16, leading: 16 + edge) {
+                                Text(verbatim: next.title)
+                                    .font(.system(size: 21, weight: .bold))
+                                    .foregroundStyle(.white)
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                             hideButton(next, height: 58)
                         }
                         .frame(height: 25)
@@ -196,24 +204,27 @@ struct EventsView: View {
 
     private func tile(_ event: EventItem) -> some View {
         HStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 1) {
-                HStack(spacing: 4) {
-                    Text(verbatim: event.time)
-                        .font(.system(size: 12, weight: .bold).monospacedDigit())
-                        .foregroundStyle(event.lightTint)
-                        .lineLimit(1)
-                    if overlaps(event) {
-                        Text("Overlap")
-                            .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(Self.overlapColor)
+            eventLink(event, leading: 10) {
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(spacing: 4) {
+                        Text(verbatim: event.time)
+                            .font(.system(size: 12, weight: .bold).monospacedDigit())
+                            .foregroundStyle(event.lightTint)
                             .lineLimit(1)
+                        if overlaps(event) {
+                            Text("Overlap")
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(Self.overlapColor)
+                                .lineLimit(1)
+                        }
                     }
+                    Text(verbatim: event.title)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
                 }
-                Text(verbatim: event.title)
-                    .font(.system(size: 13, weight: .semibold))
-                    .lineLimit(1)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
-            Spacer(minLength: 0)
             hideButton(event, height: 41, trailing: 4)
         }
         .padding(.leading, 10)
@@ -226,6 +237,9 @@ struct EventsView: View {
     // MARK: - Parts
 
     private var events: [EventItem] { state.visibleEvents(at: now) }
+
+    /// Space between the content and the edge of the widget.
+    private var edge: CGFloat { isCompact ? 0 : 16 }
 
     private var totalCount: Int { events.count + state.omittedCount }
 
@@ -276,7 +290,9 @@ struct EventsView: View {
             ForEach(events) { event in
                 HStack(spacing: 8) {
                     dot(event, size: 7)
-                    startTime(event, size: size, weight: .regular, color: Self.dimmed, marksOverlap: false)
+                    eventLink(event, vertical: spacing / 2, leading: 15 + edge, trailing: 8) {
+                        startTime(event, size: size, weight: .regular, color: Self.dimmed, marksOverlap: false)
+                    }
                     titleCell(event, size: size, weight: .medium, more: event == events.last ? more : 0, rowPitch: 18 + spacing)
                 }
                 .frame(height: 18)
@@ -309,10 +325,13 @@ struct EventsView: View {
 
     private func titleCell(_ event: EventItem, size: CGFloat, weight: Font.Weight, more: Int, rowPitch: CGFloat) -> some View {
         HStack(spacing: 8) {
-            Text(verbatim: event.title)
-                .font(.system(size: size, weight: weight))
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            eventLink(event, height: rowPitch) {
+                Text(verbatim: event.title)
+                    .font(.system(size: size, weight: weight))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             if more > 0 {
                 Text("+\(more) more")
                     .font(.system(size: 12, weight: .semibold))
@@ -336,6 +355,37 @@ struct EventsView: View {
         Circle()
             .fill(event.tint)
             .frame(width: size, height: size)
+    }
+
+    /// Opens the event in the app. The tap area extends past the label by the
+    /// given lengths, or fills `height`, without taking room in the layout.
+    @ViewBuilder
+    private func eventLink<Label: View>(
+        _ event: EventItem,
+        vertical: CGFloat = 0,
+        leading: CGFloat = 0,
+        trailing: CGFloat = 0,
+        height: CGFloat? = nil,
+        @ViewBuilder label: () -> Label
+    ) -> some View {
+        if isPreview {
+            label()
+        } else {
+            let insets = EdgeInsets(top: vertical, leading: leading, bottom: vertical, trailing: trailing)
+            let link = Link(destination: DeepLink.event(event.id)) {
+                label()
+                    .padding(insets)
+                    .frame(height: height)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(EdgeInsets(top: -vertical, leading: -leading, bottom: -vertical, trailing: -trailing))
+            if height == nil {
+                link
+            } else {
+                link.frame(height: 18)
+            }
+        }
     }
 
     /// The tap area is much larger than the icon: it covers the full row height

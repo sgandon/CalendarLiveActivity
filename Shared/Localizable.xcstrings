@@ -675,6 +675,17 @@
         }
       }
     },
+    "Tap the play button once, then tap Allow if asked" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez une fois le bouton de lecture, puis « Autoriser » si l’iPhone le demande"
+          }
+        }
+      }
+    },
     "Team standup" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -750,13 +761,13 @@
         }
       }
     },
-    "Touch and hold Start Today’s Calendar, then tap Edit" : {
+    "Touch and hold Start Today’s Calendar, then tap Edit (twice if you see Describe a shortcut)" : {
       "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maintenez le doigt sur « Start Today’s Calendar », puis touchez « Modifier »"
+            "value" : "Maintenez le doigt sur « Start Today’s Calendar », puis touchez « Modifier » (deux fois si « Décrire un raccourci » s’affiche)"
           }
         }
       }

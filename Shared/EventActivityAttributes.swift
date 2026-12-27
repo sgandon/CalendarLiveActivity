@@ -112,4 +112,16 @@ struct EventActivityAttributes: ActivityAttributes {
 enum DeepLink {
     static let scheme = "calendarliveactivity"
     static let todaysEvents = URL(string: "\(scheme)://today")!
+
+    private static let eventHost = "event"
+
+    /// `id` is an `EventItem.id`.
+    static func event(_ id: String) -> URL {
+        URL(string: "\(scheme)://\(eventHost)/\(id)") ?? todaysEvents
+    }
+
+    static func eventID(from url: URL) -> String? {
+        guard url.scheme == scheme, url.host() == eventHost else { return nil }
+        return url.lastPathComponent
+    }
 }

@@ -111,6 +111,21 @@ enum TodaysEventsLoader {
         .map(makeItem)
     }
 
+    /// Finds the calendar event behind an `EventItem.id`. The Live Activity can
+    /// still be visible after midnight, so yesterday is searched too. Returns
+    /// nil when the event was deleted, renamed or moved.
+    static func calendarEvent(id: String, now: Date = Date()) -> EKEvent? {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now)
+        guard accessStatus.isReadable,
+              let start = calendar.date(byAdding: .day, value: -1, to: today),
+              let end = calendar.date(byAdding: .day, value: 1, to: today) else {
+            return nil
+        }
+        let predicate = store.predicateForEvents(withStart: start, end: end, calendars: nil)
+        return store.events(matching: predicate).first { fingerprint(for: $0) == id }
+    }
+
     private static func makeItem(_ event: EKEvent) -> EventActivityAttributes.EventItem {
         let title = event.title?.trimmingCharacters(in: .whitespacesAndNewlines)
         let displayTitle = (title?.isEmpty == false) ? title! : String(localized: "Untitled")

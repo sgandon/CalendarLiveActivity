@@ -9,6 +9,7 @@ struct ContentView: View {
     @State private var todaysEvents: [EventActivityAttributes.EventItem] = []
     @State private var hiddenIDs: Set<String> = []
     @State private var look = WidgetLook.selected
+    @State private var selectedEvent: SelectedEvent?
     @Environment(\.scenePhase) private var scenePhase
 
     private static let todaysEventsID = "todaysEvents"
@@ -133,9 +134,10 @@ struct ContentView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             if #available(iOS 27, *) {
                                 checklistRow("1", "Tap Add the shortcut, then confirm in Shortcuts")
-                                checklistRow("2", "Touch and hold Start Today’s Calendar, then tap Edit")
+                                checklistRow("2", "Touch and hold Start Today’s Calendar, then tap Edit (twice if you see Describe a shortcut)")
                                 checklistRow("3", "Set the time to \(formattedStartTime)")
                                 checklistRow("4", "Tap the arrow next to the time and turn on Enabled")
+                                checklistRow("5", "Tap the play button once, then tap Allow if asked")
                             } else {
                                 checklistRow("1", "Open Shortcuts → Automation → New → Time of Day")
                                 checklistRow("2", "Set the time to \(formattedStartTime)")
@@ -185,11 +187,19 @@ struct ContentView: View {
                     }
                 }
                 .onOpenURL { url in
-                    guard url == DeepLink.todaysEvents else { return }
                     reloadEvents()
+                    if let id = DeepLink.eventID(from: url), showEvent(id) { return }
+                    selectedEvent = nil
                     withAnimation {
                         proxy.scrollTo(Self.todaysEventsID, anchor: .top)
                     }
+                }
+                .sheet(item: $selectedEvent, onDismiss: {
+                    // The event may have been edited or deleted.
+                    Task { await refreshLiveActivity() }
+                }) { selected in
+                    EventDetailView(event: selected.event)
+                        .ignoresSafeArea()
                 }
             }
         }
@@ -198,10 +208,16 @@ struct ContentView: View {
     private func eventRow(_ event: EventActivityAttributes.EventItem) -> some View {
         let isHidden = hiddenIDs.contains(event.id)
         return HStack {
-            Text(verbatim: "\(event.time) \(event.title)")
-                .lineLimit(1)
-                .foregroundStyle(isHidden ? .secondary : .primary)
-            Spacer()
+            Button {
+                if !showEvent(event.id) { reloadEvents() }
+            } label: {
+                Text(verbatim: "\(event.time) \(event.title)")
+                    .lineLimit(1)
+                    .foregroundStyle(isHidden ? .secondary : .primary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
             if isHidden {
                 Button {
                     Task { await unhide(event) }
@@ -212,6 +228,13 @@ struct ContentView: View {
                 .accessibilityLabel("Unhide \(event.title)")
             }
         }
+    }
+
+    /// Returns false when the event is no longer in the calendar.
+    private func showEvent(_ id: String) -> Bool {
+        guard let event = TodaysEventsLoader.calendarEvent(id: id) else { return false }
+        selectedEvent = SelectedEvent(id: id, event: event)
+        return true
     }
 
     private func reloadEvents() {
