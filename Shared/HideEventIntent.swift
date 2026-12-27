@@ -19,6 +19,14 @@ struct HideEventIntent: LiveActivityIntent {
     func perform() async throws -> some IntentResult {
         HiddenEventsStore.hide(eventID)
 
+        #if !WIDGET_EXTENSION
+        // The detail view may have left events out to make room.
+        if Activity<EventActivityAttributes>.activities.first?.content.state.detail != nil {
+            await LiveActivityController.showList()
+            return .result()
+        }
+        #endif
+
         guard let activity = Activity<EventActivityAttributes>.activities.first else {
             return .result()
         }

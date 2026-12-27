@@ -23,7 +23,9 @@ struct EventsView: View {
 
     var body: some View {
         Group {
-            if state.events.isEmpty {
+            if let detail = state.detail, let event = state.detailEvent {
+                detailView(event, detail)
+            } else if state.events.isEmpty {
                 Text(state.hiddenCount > 0
                      ? LocalizedStringKey("Open the app to unhide events")
                      : LocalizedStringKey("Nothing scheduled today"))
@@ -56,7 +58,7 @@ struct EventsView: View {
         return Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: isCompact ? 6 : 8) {
             ForEach(rows) { event in
                 GridRow {
-                    eventLink(event, vertical: isCompact ? 3 : 4, leading: edge, trailing: 24) {
+                    eventButton(event, vertical: isCompact ? 3 : 4, leading: edge, trailing: 24) {
                         startTime(event, size: 15, weight: .medium, color: Self.dimmed)
                     }
                     bar(event, height: 18)
@@ -74,7 +76,7 @@ struct EventsView: View {
         return Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
             ForEach(rows) { event in
                 GridRow {
-                    eventLink(event, vertical: 3, leading: edge, trailing: 24) {
+                    eventButton(event, vertical: 3, leading: edge, trailing: 24) {
                         VStack(alignment: .trailing, spacing: 0) {
                             startTime(event, size: 13, weight: .semibold, color: .white)
                             if !event.isAllDay {
@@ -130,7 +132,7 @@ struct EventsView: View {
                         }
                         HStack {
                             // Covers the bar and the lines above and below.
-                            eventLink(next, vertical: 16, leading: 16 + edge) {
+                            eventButton(next, vertical: 16, leading: 16 + edge) {
                                 Text(verbatim: next.title)
                                     .font(.system(size: 21, weight: .bold))
                                     .foregroundStyle(.white)
@@ -204,7 +206,7 @@ struct EventsView: View {
 
     private func tile(_ event: EventItem) -> some View {
         HStack(spacing: 0) {
-            eventLink(event, leading: 10) {
+            eventButton(event, leading: 10) {
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 4) {
                         Text(verbatim: event.time)
@@ -232,6 +234,88 @@ struct EventsView: View {
         .frame(maxWidth: .infinity)
         .frame(height: 41)
         .background(event.tint.opacity(0.32), in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    // MARK: - Detail
+
+    /// One event in place of the list. The buttons set the height, and the
+    /// notes get as many lines as the rest of the text leaves free.
+    private func detailView(_ event: EventItem, _ detail: EventActivityAttributes.EventDetail) -> some View {
+        let height: CGFloat = isCompact ? 98 : 136
+        return HStack(spacing: 12) {
+            // Stays clear of the Dynamic Island's curve.
+            bar(event, height: isCompact ? height - 16 : height)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: event.title)
+                    .font(.system(size: 17, weight: .bold))
+                    .lineLimit(2)
+                    .layoutPriority(3)
+                Text(verbatim: event.isAllDay ? event.time : "\(event.time) – \(event.endTime)")
+                    .font(.system(size: 13).monospacedDigit())
+                    .foregroundStyle(Self.dimmed)
+                    .lineLimit(1)
+                    .layoutPriority(2)
+                if let location = detail.location {
+                    locationLink(event, location)
+                        .layoutPriority(1)
+                }
+                if let notes = detail.notes {
+                    Text(verbatim: notes)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Self.dimmed)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            VStack(spacing: 0) {
+                Button(intent: ShowTodaysEventsIntent()) {
+                    detailButtonLabel("chevron.left", height: height / 3)
+                }
+                .accessibilityLabel("Back")
+                Button(intent: HideEventIntent(eventID: event.id)) {
+                    detailButtonLabel("eye.slash", height: height / 3)
+                }
+                .accessibilityLabel("Hide \(event.title)")
+                Link(destination: DeepLink.event(event.id)) {
+                    detailButtonLabel("info.circle", height: height / 3)
+                }
+                .accessibilityLabel("Details")
+            }
+            .buttonStyle(.plain)
+            .padding(.trailing, -edge)
+        }
+        .frame(height: height)
+        .padding(.horizontal, edge)
+        .padding(.vertical, isCompact ? 0 : 12)
+    }
+
+    /// The tap area covers the gaps and reaches the edge of the widget.
+    private func detailButtonLabel(_ symbol: String, height: CGFloat) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: 16, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: 48, height: height - 5)
+            .background(.white.opacity(0.15), in: RoundedRectangle(cornerRadius: 13))
+            .frame(height: height)
+            .padding(.trailing, edge)
+            .contentShape(Rectangle())
+    }
+
+    private func locationLink(_ event: EventItem, _ location: String) -> some View {
+        Link(destination: DeepLink.map(event.id)) {
+            HStack(spacing: 4) {
+                Image(systemName: location.lowercased().hasPrefix("http") ? "link" : "mappin")
+                    .font(.system(size: 11, weight: .semibold))
+                Text(verbatim: location)
+                    .font(.system(size: 13, weight: .medium))
+                    .lineLimit(1)
+            }
+            .foregroundStyle(event.lightTint)
+            .padding(.vertical, 7)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.vertical, -7)
+        .accessibilityHint(location.lowercased().hasPrefix("http") ? Text(verbatim: "") : Text("Opens the map app"))
     }
 
     // MARK: - Parts
@@ -290,7 +374,7 @@ struct EventsView: View {
             ForEach(events) { event in
                 HStack(spacing: 8) {
                     dot(event, size: 7)
-                    eventLink(event, vertical: spacing / 2, leading: 15 + edge, trailing: 8) {
+                    eventButton(event, vertical: spacing / 2, leading: 15 + edge, trailing: 8) {
                         startTime(event, size: size, weight: .regular, color: Self.dimmed, marksOverlap: false)
                     }
                     titleCell(event, size: size, weight: .medium, more: event == events.last ? more : 0, rowPitch: 18 + spacing)
@@ -325,7 +409,7 @@ struct EventsView: View {
 
     private func titleCell(_ event: EventItem, size: CGFloat, weight: Font.Weight, more: Int, rowPitch: CGFloat) -> some View {
         HStack(spacing: 8) {
-            eventLink(event, height: rowPitch) {
+            eventButton(event, height: rowPitch) {
                 Text(verbatim: event.title)
                     .font(.system(size: size, weight: weight))
                     .foregroundStyle(.white)
@@ -357,10 +441,10 @@ struct EventsView: View {
             .frame(width: size, height: size)
     }
 
-    /// Opens the event in the app. The tap area extends past the label by the
+    /// Shows the event's details in place of the list. The tap area extends past the label by the
     /// given lengths, or fills `height`, without taking room in the layout.
     @ViewBuilder
-    private func eventLink<Label: View>(
+    private func eventButton<Label: View>(
         _ event: EventItem,
         vertical: CGFloat = 0,
         leading: CGFloat = 0,
@@ -372,7 +456,7 @@ struct EventsView: View {
             label()
         } else {
             let insets = EdgeInsets(top: vertical, leading: leading, bottom: vertical, trailing: trailing)
-            let link = Link(destination: DeepLink.event(event.id)) {
+            let button = Button(intent: ShowEventIntent(eventID: event.id)) {
                 label()
                     .padding(insets)
                     .frame(height: height)
@@ -381,9 +465,9 @@ struct EventsView: View {
             .buttonStyle(.plain)
             .padding(EdgeInsets(top: -vertical, leading: -leading, bottom: -vertical, trailing: -trailing))
             if height == nil {
-                link
+                button
             } else {
-                link.frame(height: 18)
+                button.frame(height: 18)
             }
         }
     }

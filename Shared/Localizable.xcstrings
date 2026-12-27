@@ -154,6 +154,17 @@
         }
       }
     },
+    "Back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        }
+      }
+    },
     "Calendar" : {
       "localizations" : {
         "fr" : {
@@ -285,6 +296,17 @@
         }
       }
     },
+    "Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détails"
+          }
+        }
+      }
+    },
     "Dimmed events are hidden from the Live Activity. Hidden events reset every day." : {
       "localizations" : {
         "fr" : {
@@ -312,6 +334,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les événements du jour de tous les calendriers sont inclus dans l’activité en direct."
+          }
+        }
+      }
+    },
+    "Goes back to the list in today’s calendar Live Activity." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revient à la liste dans l’activité en direct du calendrier du jour."
           }
         }
       }
@@ -535,6 +568,17 @@
         }
       }
     },
+    "Opens the map app" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre l’app de cartes"
+          }
+        }
+      }
+    },
     "Overlap" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -596,6 +640,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configurer Raccourcis"
+          }
+        }
+      }
+    },
+    "Show Event" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher l’événement"
+          }
+        }
+      }
+    },
+    "Show Today’s Events" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les événements du jour"
+          }
+        }
+      }
+    },
+    "Shows an event’s details in today’s calendar Live Activity." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche les détails d’un événement dans l’activité en direct du calendrier du jour."
           }
         }
       }

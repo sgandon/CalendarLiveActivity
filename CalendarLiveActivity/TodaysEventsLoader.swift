@@ -32,6 +32,9 @@ enum TodaysEventsLoader {
     /// Leaves room for the activity's own fields within the 4 KB.
     private static let maxStateSize = 3_500
     private static let maxTitleLength = 60
+    private static let maxLocationLength = 100
+    /// More than the detail view can show.
+    private static let maxNotesLength = 320
     private static let store = EKEventStore()
 
     static var accessStatus: CalendarAccessStatus {
@@ -86,6 +89,42 @@ enum TodaysEventsLoader {
             }
         }
         return state
+    }
+
+    /// `state` with the details of one of its events. Returns nil when the event
+    /// is no longer in the calendar.
+    static func addingDetail(
+        of id: String,
+        to state: EventActivityAttributes.ContentState
+    ) throws -> EventActivityAttributes.ContentState? {
+        guard let event = calendarEvent(id: id) else { return nil }
+        var state = state
+        state.detail = EventActivityAttributes.EventDetail(
+            id: id,
+            location: singleLine(event.location, maxLength: maxLocationLength),
+            notes: singleLine(event.notes, maxLength: maxNotesLength)
+        )
+        // Going back to the list loads the events again.
+        while try JSONEncoder().encode(state).count > maxStateSize,
+              let last = state.events.lastIndex(where: { $0.id != id }) {
+            state.events.remove(at: last)
+            state.omittedCount += 1
+        }
+        return state
+    }
+
+    /// Notes often come with HTML tags, separator lines and blank lines, which
+    /// would waste the little room there is.
+    private static func singleLine(_ text: String?, maxLength: Int) -> String? {
+        guard let text else { return nil }
+        let result = text
+            .replacingOccurrences(of: "</?[a-zA-Z][^>]*>", with: " ", options: .regularExpression)
+            .replacingOccurrences(of: "&nbsp;", with: " ")
+            .replacingOccurrences(of: "&amp;", with: "&")
+            .replacingOccurrences(of: "[-_=*~]{4,}", with: " ", options: .regularExpression)
+            .split(whereSeparator: \.isWhitespace)
+            .joined(separator: " ")
+        return result.isEmpty ? nil : String(result.prefix(maxLength))
     }
 
     static func todaysEvents(now: Date = Date()) throws -> [EventActivityAttributes.EventItem] {

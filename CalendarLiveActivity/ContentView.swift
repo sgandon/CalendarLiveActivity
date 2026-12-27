@@ -189,6 +189,11 @@ struct ContentView: View {
                 .onOpenURL { url in
                     reloadEvents()
                     if let id = DeepLink.eventID(from: url), showEvent(id) { return }
+                    if let id = DeepLink.mapEventID(from: url),
+                       let event = TodaysEventsLoader.calendarEvent(id: id) {
+                        Task { await EventLocation.open(event) }
+                        return
+                    }
                     selectedEvent = nil
                     withAnimation {
                         proxy.scrollTo(Self.todaysEventsID, anchor: .top)

@@ -10,6 +10,8 @@ struct EventActivityAttributes: ActivityAttributes {
         var omittedCount: Int
         /// Leaves out the events that are over.
         var hidesPastEvents: Bool
+        /// The event shown instead of the list, if any.
+        var detail: EventDetail?
 
         init(
             look: WidgetLook,
@@ -34,6 +36,11 @@ struct EventActivityAttributes: ActivityAttributes {
             hiddenCount = (try? container.decode(Int.self, forKey: .hiddenCount)) ?? 0
             omittedCount = (try? container.decode(Int.self, forKey: .omittedCount)) ?? 0
             hidesPastEvents = (try? container.decode(Bool.self, forKey: .hidesPastEvents)) ?? false
+            detail = try? container.decode(EventDetail.self, forKey: .detail)
+        }
+
+        var detailEvent: EventItem? {
+            events.first { $0.id == detail?.id }
         }
 
         /// The events to show at `now`. All-day events are never past.
@@ -104,6 +111,18 @@ struct EventActivityAttributes: ActivityAttributes {
         }
     }
 
+    /// What the detail view shows on top of the `EventItem`. Only loaded for the
+    /// event on screen, because of the size limit.
+    struct EventDetail: Codable, Hashable {
+        var id: String
+        var location: String?
+        var notes: String?
+
+        enum CodingKeys: String, CodingKey {
+            case id = "i", location = "l", notes = "n"
+        }
+    }
+
     /// Fixed label for this activity instance (e.g. "Today's calendar").
     var title: String
 }
@@ -114,14 +133,29 @@ enum DeepLink {
     static let todaysEvents = URL(string: "\(scheme)://today")!
 
     private static let eventHost = "event"
+    private static let mapHost = "map"
 
     /// `id` is an `EventItem.id`.
     static func event(_ id: String) -> URL {
         URL(string: "\(scheme)://\(eventHost)/\(id)") ?? todaysEvents
     }
 
+    /// Opens the event's location. A Live Activity can only open its own app,
+    /// which then opens the map app.
+    static func map(_ id: String) -> URL {
+        URL(string: "\(scheme)://\(mapHost)/\(id)") ?? todaysEvents
+    }
+
     static func eventID(from url: URL) -> String? {
-        guard url.scheme == scheme, url.host() == eventHost else { return nil }
+        id(from: url, host: eventHost)
+    }
+
+    static func mapEventID(from url: URL) -> String? {
+        id(from: url, host: mapHost)
+    }
+
+    private static func id(from url: URL, host: String) -> String? {
+        guard url.scheme == scheme, url.host() == host else { return nil }
         return url.lastPathComponent
     }
 }
