@@ -85,6 +85,16 @@ h3 { font-size: 1.1rem; margin: 0 0 6px; }
   border-radius: 20px;
 }
 
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #0a62c9;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .plain li { margin-bottom: 8px; }
 
 .note { color: var(--muted); }
