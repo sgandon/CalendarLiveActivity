@@ -186,6 +186,17 @@
         }
       }
     },
+    "Check that Repeat is Every Day and Enabled is on" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez que « Répéter » indique « Tous les jours » et que « Activé » est allumé"
+          }
+        }
+      }
+    },
     "Clean list" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -513,6 +524,17 @@
         }
       }
     },
+    "Open Shortcuts → New Shortcut → Automation → Time of Day" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Raccourcis → Nouveau raccourci → Automatisation → Heure de la journée"
+          }
+        }
+      }
+    },
     "Open the app to unhide events" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -627,6 +649,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarre l’activité en direct comme l’action Raccourcis, avec les événements du jour."
+          }
+        }
+      }
+    },
+    "Step-by-step guide" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guide pas à pas"
           }
         }
       }

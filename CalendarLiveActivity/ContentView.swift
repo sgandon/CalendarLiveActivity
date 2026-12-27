@@ -21,6 +21,11 @@ struct ContentView: View {
         return "\(version) (\(build))"
     }()
 
+    private static let automationGuideURL: URL = {
+        let isFrench = Bundle.main.preferredLocalizations.first?.hasPrefix("fr") == true
+        return URL(string: "https://sgandon.github.io/CalendarLiveActivity/" + (isFrench ? "fr/" : ""))!
+    }()
+
     private var formattedStartTime: String {
         startTime.formatted(date: .omitted, time: .shortened)
     }
@@ -121,16 +126,26 @@ struct ContentView: View {
                         }
 
                         VStack(alignment: .leading, spacing: 10) {
-                            checklistRow("1", "Open Shortcuts → Automation → New → Time of Day")
+                            if #available(iOS 27, *) {
+                                checklistRow("1", "Open Shortcuts → New Shortcut → Automation → Time of Day")
+                            } else {
+                                checklistRow("1", "Open Shortcuts → Automation → New → Time of Day")
+                            }
                             checklistRow("2", "Set the time to \(formattedStartTime)")
                             checklistRow("3", "Add action: Start Today’s Calendar")
-                            checklistRow("4", "Turn off Ask Before Running / choose Run Immediately")
+                            if #available(iOS 27, *) {
+                                checklistRow("4", "Check that Repeat is Every Day and Enabled is on")
+                            } else {
+                                checklistRow("4", "Turn off Ask Before Running / choose Run Immediately")
+                            }
                         }
                         .padding(.vertical, 4)
 
                         Button("Open Shortcuts") {
                             openShortcuts()
                         }
+
+                        Link("Step-by-step guide", destination: Self.automationGuideURL)
 
                         Text("Works in Low Power Mode. No network required. The app cannot create the automation for you.")
                             .font(.footnote)

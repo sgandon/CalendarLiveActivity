@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start Calendar Live Activity every day</title>
+  <meta name="description" content="Create an iPhone shortcut that shows today’s events on your Lock Screen every morning.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="alternate" hreflang="en" href="https://sgandon.github.io/CalendarLiveActivity/">
+  <link rel="alternate" hreflang="fr" href="https://sgandon.github.io/CalendarLiveActivity/fr/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="images/icon.png" alt="">
+    <span>Calendar Live Activity</span>
+    <a href="fr/" lang="fr" hreflang="fr">Français</a>
+  </header>
+
+  <main>
+    <h1>See today’s events on your Lock Screen every morning</h1>
+    <p class="intro">Create one shortcut in Apple’s Shortcuts app. It starts Calendar Live Activity at the time you choose, every day.</p>
+
+    <div class="versions">
+      <p>The steps depend on your iOS version, shown in Settings → General → About:</p>
+      <ul>
+        <li><a href="#ios27">iOS 27 or later</a></li>
+        <li><a href="#ios26">iOS 17 to iOS 26</a></li>
+      </ul>
+    </div>
+
+    <h2>Before you start</h2>
+    <p>Open Calendar Live Activity once and allow access to your calendar. Tap <strong>Start now</strong> to check that your events appear.</p>
+
+    <h2 id="ios27">iOS 27 or later</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>1. Choose when it starts</h3>
+          <p>Open <strong>Shortcuts</strong> and tap <strong>New Shortcut</strong>. If you are asked to describe a shortcut, tap <strong>Edit</strong> at the top.</p>
+          <p>Tap <strong>Automation</strong>, then <strong>Time of Day</strong>.</p>
+        </div>
+        <img src="images/en-1-automation.png" width="603" height="600" alt="The Automation list in Shortcuts, with Time of Day first.">
+      </li>
+      <li>
+        <div>
+          <h3>2. Set the time and add the action</h3>
+          <p>Tap <strong>Time</strong> and pick an hour, such as 8:00 AM.</p>
+          <p>In the search field, type <strong>start today</strong>. Tap <strong>Start Today’s Calendar</strong>.</p>
+        </div>
+        <img src="images/en-2-action.png" width="603" height="600" loading="lazy" alt="Searching for “start today” shows the Start Today’s Calendar action.">
+      </li>
+      <li>
+        <div>
+          <h3>3. Check the result</h3>
+          <p>Tap the arrow next to the time. <strong>Repeat</strong> should say <strong>Every Day</strong>, and <strong>Enabled</strong> should be on.</p>
+          <p>Tap the play button to try it. Your events appear on the Lock Screen. The shortcut is saved automatically.</p>
+        </div>
+        <img src="images/en-3-result.png" width="603" height="740" loading="lazy" alt="The finished shortcut: at 8:00 AM, every day, enabled, followed by Start Today’s Calendar.">
+      </li>
+    </ol>
+
+    <h2 id="ios26">iOS 17 to iOS 26</h2>
+    <ol class="plain">
+      <li>Open <strong>Shortcuts</strong> and tap the <strong>Automation</strong> tab.</li>
+      <li>Tap <strong>New Automation</strong>, or <strong>+</strong> if you already have one, then <strong>Time of Day</strong>.</li>
+      <li>Set the time and choose <strong>Daily</strong>.</li>
+      <li>Choose <strong>Run Immediately</strong>. Otherwise your iPhone asks for confirmation every day.</li>
+      <li>Tap <strong>Next</strong>, then <strong>Calendar Live Activity</strong>, then <strong>Start Today’s Calendar</strong>.</li>
+    </ol>
+    <p class="note">Button names can vary slightly between iOS versions.</p>
+
+    <h2>If something doesn’t work</h2>
+    <details>
+      <summary>I can’t find Start Today’s Calendar</summary>
+      <p>Check that Calendar Live Activity is installed and open it once. Then close Shortcuts and open it again.</p>
+    </details>
+    <details>
+      <summary>Nothing appears on the Lock Screen</summary>
+      <p>In Settings, open the page for Calendar Live Activity. Check that Live Activities are on and that the app has full access to your calendar.</p>
+    </details>
+    <details>
+      <summary>It works when I tap play, but not in the morning</summary>
+      <p>On iOS 27, check that <strong>Enabled</strong> is on in the shortcut. On earlier versions, check that the automation is set to <strong>Run Immediately</strong>.</p>
+    </details>
+    <details>
+      <summary>How do I change the time?</summary>
+      <p>Change it in Shortcuts. The start time shown in Calendar Live Activity is only a reminder and does not update your shortcut.</p>
+    </details>
+  </main>
+
+  <footer>Calendar Live Activity works without a network connection and in Low Power Mode.</footer>
+</body>
+</html>

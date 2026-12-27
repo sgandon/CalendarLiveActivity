@@ -58,6 +58,8 @@ Build numbers are set automatically from the date and time. To change the versio
 
 ## Daily automation (Shortcuts)
 
+Step-by-step guide for users: [English](https://sgandon.github.io/CalendarLiveActivity/) · [Français](https://sgandon.github.io/CalendarLiveActivity/fr/). The pages live in `docs/` and are served by GitHub Pages. The steps below are for iOS 26 and earlier; the guide also covers iOS 27.
+
 In the app, set your preferred **daily start time** and **duration**, then:
 
 1. Open **Shortcuts → Automation → Time of Day**

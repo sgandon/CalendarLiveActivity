@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Démarrer Calendar Live Activity chaque jour</title>
+  <meta name="description" content="Créez un raccourci iPhone qui affiche vos événements du jour sur l’écran verrouillé chaque matin.">
+  <link rel="icon" href="../images/icon.png">
+  <link rel="apple-touch-icon" href="../images/icon.png">
+  <link rel="alternate" hreflang="en" href="https://sgandon.github.io/CalendarLiveActivity/">
+  <link rel="alternate" hreflang="fr" href="https://sgandon.github.io/CalendarLiveActivity/fr/">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <img src="../images/icon.png" alt="">
+    <span>Calendar Live Activity</span>
+    <a href="../" lang="en" hreflang="en">English</a>
+  </header>
+
+  <main>
+    <h1>Vos événements du jour sur l’écran verrouillé, chaque matin</h1>
+    <p class="intro">Créez un seul raccourci dans l’app Raccourcis d’Apple. Il démarre Calendar Live Activity tous les jours, à l’heure de votre choix.</p>
+
+    <div class="versions">
+      <p>Les étapes dépendent de votre version d’iOS, indiquée dans Réglages → Général → Informations&nbsp;:</p>
+      <ul>
+        <li><a href="#ios27">iOS 27 ou version ultérieure</a></li>
+        <li><a href="#ios26">iOS 17 à iOS 26</a></li>
+      </ul>
+    </div>
+
+    <h2>Avant de commencer</h2>
+    <p>Ouvrez Calendar Live Activity une première fois et autorisez l’accès à votre calendrier. Touchez <strong>Démarrer maintenant</strong> pour vérifier que vos événements s’affichent.</p>
+
+    <h2 id="ios27">iOS 27 ou version ultérieure</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>1. Choisissez le déclencheur</h3>
+          <p>Ouvrez <strong>Raccourcis</strong> et touchez <strong>Nouveau raccourci</strong>. Si l’on vous propose de décrire un raccourci, touchez <strong>Modifier</strong> en haut de l’écran.</p>
+          <p>Touchez <strong>Automatisation</strong>, puis <strong>Heure de la journée</strong>.</p>
+        </div>
+        <img src="../images/fr-1-automation.png" width="603" height="600" alt="La liste Automatisation dans Raccourcis, avec Heure de la journée en premier.">
+      </li>
+      <li>
+        <div>
+          <h3>2. Réglez l’heure et ajoutez l’action</h3>
+          <p>Touchez <strong>Heure</strong> et choisissez un horaire, par exemple 08:00.</p>
+          <p>Dans le champ de recherche, saisissez <strong>calendrier du jour</strong>. Touchez <strong>Démarrer le calendrier du jour</strong>.</p>
+        </div>
+        <img src="../images/fr-2-action.png" width="603" height="600" loading="lazy" alt="La recherche « calendrier du jour » affiche l’action Démarrer le calendrier du jour.">
+      </li>
+      <li>
+        <div>
+          <h3>3. Vérifiez le résultat</h3>
+          <p>Touchez la flèche à côté de l’heure. <strong>Répéter</strong> doit indiquer <strong>Tous les jours</strong> et <strong>Activé</strong> doit être allumé.</p>
+          <p>Touchez le bouton de lecture pour essayer. Vos événements s’affichent sur l’écran verrouillé. Le raccourci est enregistré automatiquement.</p>
+        </div>
+        <img src="../images/fr-3-result.png" width="603" height="740" loading="lazy" alt="Le raccourci terminé : à 08:00, tous les jours, activé, suivi de Démarrer le calendrier du jour.">
+      </li>
+    </ol>
+
+    <h2 id="ios26">iOS 17 à iOS 26</h2>
+    <ol class="plain">
+      <li>Ouvrez <strong>Raccourcis</strong> et touchez l’onglet <strong>Automatisation</strong>.</li>
+      <li>Touchez <strong>Nouvelle automatisation</strong>, ou <strong>+</strong> si vous en avez déjà une, puis <strong>Heure de la journée</strong>.</li>
+      <li>Réglez l’heure et choisissez <strong>Tous les jours</strong>.</li>
+      <li>Choisissez <strong>Exécuter immédiatement</strong>. Sinon, votre iPhone vous demandera une confirmation chaque jour.</li>
+      <li>Touchez <strong>Suivant</strong>, puis <strong>Calendar Live Activity</strong>, puis <strong>Démarrer le calendrier du jour</strong>.</li>
+    </ol>
+    <p class="note">Le nom des boutons peut varier légèrement selon la version d’iOS.</p>
+
+    <h2>En cas de problème</h2>
+    <details>
+      <summary>Je ne trouve pas Démarrer le calendrier du jour</summary>
+      <p>Vérifiez que Calendar Live Activity est installée et ouvrez-la une fois. Fermez ensuite Raccourcis, puis rouvrez l’app.</p>
+    </details>
+    <details>
+      <summary>Rien ne s’affiche sur l’écran verrouillé</summary>
+      <p>Dans Réglages, ouvrez la page de Calendar Live Activity. Vérifiez que les activités en direct sont activées et que l’app dispose d’un accès complet à votre calendrier.</p>
+    </details>
+    <details>
+      <summary>Cela fonctionne avec le bouton de lecture, mais pas le matin</summary>
+      <p>Sous iOS 27, vérifiez que l’option <strong>Activé</strong> est allumée dans le raccourci. Sur les versions antérieures, vérifiez que l’automatisation est réglée sur <strong>Exécuter immédiatement</strong>.</p>
+    </details>
+    <details>
+      <summary>Comment changer l’heure&nbsp;?</summary>
+      <p>Modifiez-la dans Raccourcis. L’heure de début affichée dans Calendar Live Activity est un simple rappel et ne met pas à jour votre raccourci.</p>
+    </details>
+  </main>
+
+  <footer>Calendar Live Activity fonctionne sans connexion réseau et en mode Économie d’énergie.</footer>
+</body>
+</html>
