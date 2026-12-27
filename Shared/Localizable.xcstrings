@@ -88,6 +88,17 @@
         }
       }
     },
+    "Add the shortcut" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter le raccourci"
+          }
+        }
+      }
+    },
     "Agenda" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -182,17 +193,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anniversaire de Camille"
-          }
-        }
-      }
-    },
-    "Check that Repeat is Every Day and Enabled is on" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifiez que « Répéter » indique « Tous les jours » et que « Activé » est allumé"
           }
         }
       }
@@ -524,17 +524,6 @@
         }
       }
     },
-    "Open Shortcuts → New Shortcut → Automation → Time of Day" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrez Raccourcis → Nouveau raccourci → Automatisation → Heure de la journée"
-          }
-        }
-      }
-    },
     "Open the app to unhide events" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -664,6 +653,28 @@
         }
       }
     },
+    "Tap Add the shortcut, then confirm in Shortcuts" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez « Ajouter le raccourci », puis confirmez dans Raccourcis"
+          }
+        }
+      }
+    },
+    "Tap the arrow next to the time and turn on Enabled" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez la flèche à côté de l’heure et allumez « Activé »"
+          }
+        }
+      }
+    },
     "Team standup" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -735,6 +746,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Événements du jour"
+          }
+        }
+      }
+    },
+    "Touch and hold Start Today’s Calendar, then tap Edit" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez le doigt sur « Start Today’s Calendar », puis touchez « Modifier »"
           }
         }
       }

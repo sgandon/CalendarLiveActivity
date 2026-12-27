@@ -21,6 +21,11 @@ struct ContentView: View {
         return "\(version) (\(build))"
     }()
 
+    /// Includes its Time of Day automation, which only iOS 27 and later can import.
+    private static let sharedShortcutURL = URL(
+        string: "https://www.icloud.com/shortcuts/b42376ffdc594ca385db023964e19c11"
+    )!
+
     private static let automationGuideURL: URL = {
         let isFrench = Bundle.main.preferredLocalizations.first?.hasPrefix("fr") == true
         return URL(string: "https://sgandon.github.io/CalendarLiveActivity/" + (isFrench ? "fr/" : ""))!
@@ -127,19 +132,22 @@ struct ContentView: View {
 
                         VStack(alignment: .leading, spacing: 10) {
                             if #available(iOS 27, *) {
-                                checklistRow("1", "Open Shortcuts → New Shortcut → Automation → Time of Day")
+                                checklistRow("1", "Tap Add the shortcut, then confirm in Shortcuts")
+                                checklistRow("2", "Touch and hold Start Today’s Calendar, then tap Edit")
+                                checklistRow("3", "Set the time to \(formattedStartTime)")
+                                checklistRow("4", "Tap the arrow next to the time and turn on Enabled")
                             } else {
                                 checklistRow("1", "Open Shortcuts → Automation → New → Time of Day")
-                            }
-                            checklistRow("2", "Set the time to \(formattedStartTime)")
-                            checklistRow("3", "Add action: Start Today’s Calendar")
-                            if #available(iOS 27, *) {
-                                checklistRow("4", "Check that Repeat is Every Day and Enabled is on")
-                            } else {
+                                checklistRow("2", "Set the time to \(formattedStartTime)")
+                                checklistRow("3", "Add action: Start Today’s Calendar")
                                 checklistRow("4", "Turn off Ask Before Running / choose Run Immediately")
                             }
                         }
                         .padding(.vertical, 4)
+
+                        if #available(iOS 27, *) {
+                            Link("Add the shortcut", destination: Self.sharedShortcutURL)
+                        }
 
                         Button("Open Shortcuts") {
                             openShortcuts()
